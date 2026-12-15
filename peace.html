@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base target="_top">
   <style>
     :root { --primary: #1a73e8; --bg: #f4f6f9; --text: #333; }
@@ -61,7 +63,11 @@
       <button class="lang-select-btn" onclick="selectLanguage('ja')">日本語</button>
       <button class="lang-select-btn" onclick="selectLanguage('ko')">한국어</button>
       <button class="lang-select-btn" onclick="selectLanguage('ar')">العربية</button>
+      <button class="lang-select-btn draft-lang" onclick="selectLanguage('de')" hidden>Deutsch (draft)</button>
+      <button class="lang-select-btn draft-lang" onclick="selectLanguage('hu')" hidden>Magyar (draft)</button>
+      <button class="lang-select-btn draft-lang" onclick="selectLanguage('th')" hidden>ภาษาไทย (draft)</button>
     </div>
+    <p id="draftNote" hidden style="margin:22px 0 0;color:#8a6418;font-size:0.85rem;">Draft translations are shown for review by national coordinators only.</p>
   </div>
 
   <div class="container" id="mainContainer" style="display:none;">
@@ -174,7 +180,7 @@
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzL9yXMADWUZXdO6TCBUMqtI4mlUST6UmIvCn3VZZ1K67Qk-ts4jziGMHJhGeRCUm4_Mg/exec';
 
     // ─── Principal Investigator Info ───────────────────────────────────────
-    const piInformation = "Dr Yu-Tung Chang\nCollege of Health Technology\nNational Taipei University of Nursing and Health Sciences\nEmail: yutung@ntunhs.edu.tw\n\nProfessor Brett Williams PhD, FACP\nDepartment of Paramedicine\nMonash University, Australia\n\nAssociate Professor Linda Ross\nSchool of Nursing and Midwifery\nFederation University, Australia";
+    const piInformation = "Dr Yu-Tung Chang\nCollege of Health Technology\nNational Taipei University of Nursing and Health Sciences, Taiwan\nEmail: yutung@ntunhs.edu.tw\n\nProfessor Brett Williams PhD, FACP\nImam Abdulrahman Bin Faisal University, Saudi Arabia\n\nNational Coordinators\nTaiwan: Dr Chen-Ling Tang, Kaohsiung Medical University\nSaudi Arabia: Dr Talal Alshammari, Imam Abdulrahman Bin Faisal University\nJordan: Associate Professor Ala'a Oteir, Jordan University of Science and Technology\nAustralia: Dr Kylie Kendrick and Associate Professor Linda Ross, Australian Catholic University\nUnited States: Professor Justin Hunter, Oklahoma State University\nJapan: Professor Hideharu Tanaka, Kokushikan University\nSouth Korea: Professor Sungwoo Moon, Korea University Ansan Hospital\nMalaysia: Dr Sarah Karim\nSingapore: Dr Gayathri Devi Nadarajan, Duke-NUS Medical School\nThailand: Dr Chunlanee Sangketchon, Navamindradhiraj University\nSwitzerland: Sascha Janssen, Spital Thurgau AG; Dr Philipp Dahlmann, Deggendorf Institute of Technology\nGermany: Professor Patrick Ristau, Deggendorf Institute of Technology\nHungary: Dr Attila Pandur, University of Pécs";
 
     // ─── FULL 5-LANGUAGE TRANSLATION DICTIONARY ───────────────────────────
     const translations = {
@@ -190,7 +196,7 @@
         t_desc_lbl: "Description",
         t_desc: "You are invited to participate in a research study comparing how EMS providers across different cultures make decisions regarding termination of resuscitation and DNACPR orders. This survey explores the conflict between legal protocols, family pressures and cultural values.",
         t_conf_lbl: "Confidentiality & Ethics",
-        t_conf_list: "<li>Participation is voluntary and anonymous.</li><li>No personally identifiable information (e.g. names or IP addresses) will be reported.</li><li>The estimated completion time is 8-10 minutes.</li><li>Data will be used for academic analysis only.</li>",
+        t_conf_list: "<li>Participation is voluntary and anonymous.</li><li>No personally identifiable information (e.g. names or IP addresses) will be reported.</li><li>The estimated completion time is 12–15 minutes.</li><li>Data will be used for academic analysis only.</li>",
         t_irb_lbl: "IRB Approval",
         t_irb_text: "This study has been approved by the Institutional Review Board (Approval Number: ECKIRB1150308).",
         t_elig_lbl: "Eligibility",
@@ -222,7 +228,7 @@
         lk_mds: ["1<br>Never", "2<br>Rarely", "3<br>Sometimes", "4<br>Frequently", "5<br>Very Frequently"],
 
         demo: [
-          { name: "country", q: "1. Country of Practice:", opts: ["Taiwan", "South Korea", "Japan", "Saudi Arabia", "Jordan", "UK", "USA", "Australia", "Canada", "Other"] },
+          { name: "country", q: "1. Country of Practice:", opts: ["Taiwan", "South Korea", "Japan", "Saudi Arabia", "Jordan", "USA", "Australia", "Switzerland", "Germany", "Hungary", "Singapore", "Malaysia", "Thailand", "Other"] },
           { name: "cert_level", q: "2. Current Certification Level:", opts: [
             "EMT-Basic / EMT-1",
             "EMT-Intermediate / EMT-2 / AEMT",
@@ -310,7 +316,7 @@
         t_desc_lbl: "研究說明",
         t_desc: "誠摯邀請您參與這項跨國研究，比較不同文化背景的救護人員如何面對急救終止（TOR）與 DNACPR 的決策。本問卷探討法律規範、家屬壓力與文化價值觀之間的衝突。",
         t_conf_lbl: "保密與倫理",
-        t_conf_list: "<li>參與純屬自願且匿名。</li><li>不會報告任何個人可識別資訊（如 IP 位址、姓名）。</li><li>預計填寫時間為 8-10 分鐘。</li><li>資料將專供學術分析使用。</li>",
+        t_conf_list: "<li>參與純屬自願且匿名。</li><li>不會報告任何個人可識別資訊（如 IP 位址、姓名）。</li><li>預計填寫時間為 12–15 分鐘。</li><li>資料將專供學術分析使用。</li>",
         t_irb_lbl: "倫理審查 (IRB) 核准",
         t_irb_text: "本研究已通過人體研究倫理審查委員會核准（核准字號：ECKIRB1150308）。",
         t_elig_lbl: "參與資格",
@@ -342,7 +348,7 @@
         lk_mds: ["1<br>從未", "2<br>很少", "3<br>有時", "4<br>經常", "5<br>總是如此"],
 
         demo: [
-          { name: "country", q: "1. 執業國家：", opts: ["台灣", "韓國", "日本", "沙烏地阿拉伯", "約旦", "英國", "美國", "澳洲", "加拿大", "其他"] },
+          { name: "country", q: "1. 執業國家：", opts: ["台灣", "韓國", "日本", "沙烏地阿拉伯", "約旦", "美國", "澳洲", "瑞士", "德國", "匈牙利", "新加坡", "馬來西亞", "泰國", "其他"] },
           { name: "cert_level", q: "2. 最高執業級別：", opts: ["EMT-Basic / EMT-1（初級救護技術員）", "EMT-Intermediate / EMT-2 / AEMT（中級）", "Paramedic / EMT-P（高級救護技術員）", "護理師 / 醫師（院前）", "其他"] },
           { name: "experience", q: "3. 院前實務年資：", opts: ["不到 1 年", "1–5 年", "6–10 年", "11–15 年", "超過 15 年"] },
           { name: "education", q: "4. 最高學歷：", opts: ["高中職", "專科", "學士", "碩士或以上"] },
@@ -424,7 +430,7 @@
         t_desc_lbl: "研究の説明",
         t_desc: "この調査は、異なる文化圏の救急隊員が蘇生中止（TOR）およびDNACPRについてどのように意思決定を行うかを比較するものです。本調査は、法的プロトコル、家族の圧力、文化的価値観の間の葛藤を探ります。",
         t_conf_lbl: "機密性と倫理",
-        t_conf_list: "<li>参加は任意であり、匿名です。</li><li>個人を特定できる情報（氏名やIPアドレス等）は報告されません。</li><li>所要時間は8-10分です。</li><li>データは学術分析のみに使用されます。</li>",
+        t_conf_list: "<li>参加は任意であり、匿名です。</li><li>個人を特定できる情報（氏名やIPアドレス等）は報告されません。</li><li>所要時間は12–15分です。</li><li>データは学術分析のみに使用されます。</li>",
         t_irb_lbl: "倫理審査委員会 (IRB) 承認",
         t_irb_text: "本研究は倫理審査委員会（IRB）の承認を受けています（承認番号：ECKIRB1150308）。",
         t_elig_lbl: "参加資格",
@@ -456,7 +462,7 @@
         lk_mds: ["1<br>全くない", "2<br>まれに", "3<br>時々", "4<br>頻繁に", "5<br>非常に頻繁"],
 
         demo: [
-          { name: "country", q: "1. 勤務国：", opts: ["台湾", "韓国", "日本", "サウジアラビア", "ヨルダン", "英国", "米国", "オーストラリア", "カナダ", "その他"] },
+          { name: "country", q: "1. 勤務国：", opts: ["台湾", "韓国", "日本", "サウジアラビア", "ヨルダン", "米国", "オーストラリア", "スイス", "ドイツ", "ハンガリー", "シンガポール", "マレーシア", "タイ", "その他"] },
           { name: "cert_level", q: "2. 現在の資格レベル：", opts: ["EMT-Basic / EMT-1", "EMT-Intermediate / EMT-2 / AEMT", "Paramedic / EMT-P", "看護師 / 医師（病院前）", "その他"] },
           { name: "experience", q: "3. EMS経験年数：", opts: ["1年未満", "1〜5年", "6〜10年", "11〜15年", "15年以上"] },
           { name: "education", q: "4. 最終学歴：", opts: ["高校 / 職業訓練", "短期大学 / 専門学校", "学士号", "修士号以上"] },
@@ -538,7 +544,7 @@
         t_desc_lbl: "연구 설명",
         t_desc: "본 연구는 다양한 문화권의 구급대원들이 심폐소생술 중단(TOR) 및 DNACPR에 대해 어떻게 의사결정을 내리는지 비교합니다. 이 설문은 법적 프로토콜, 가족의 압력, 문화적 가치 사이의 갈등을 탐구합니다.",
         t_conf_lbl: "기밀성 및 윤리",
-        t_conf_list: "<li>참여는 자발적이며 익명입니다.</li><li>개인 식별 정보(이름, IP 주소 등)는 보고되지 않습니다.</li><li>예상 소요 시간은 8-10분입니다.</li><li>데이터는 학술 목적으로만 사용됩니다.</li>",
+        t_conf_list: "<li>참여는 자발적이며 익명입니다.</li><li>개인 식별 정보(이름, IP 주소 등)는 보고되지 않습니다.</li><li>예상 소요 시간은 12–15분입니다.</li><li>데이터는 학술 목적으로만 사용됩니다.</li>",
         t_irb_lbl: "임상시험심사위원회(IRB) 승인",
         t_irb_text: "본 연구는 임상시험심사위원회(IRB)의 승인을 받았습니다 (승인 번호: ECKIRB1150308).",
         t_elig_lbl: "참여 자격",
@@ -570,7 +576,7 @@
         lk_mds: ["1<br>전혀 없음", "2<br>드물게", "3<br>가끔", "4<br>자주", "5<br>매우 자주"],
 
         demo: [
-          { name: "country", q: "1. 진료 국가:", opts: ["대만", "한국", "일본", "사우디아라비아", "요르단", "영국", "미국", "호주", "캐나다", "기타"] },
+          { name: "country", q: "1. 진료 국가:", opts: ["대만", "한국", "일본", "사우디아라비아", "요르단", "미국", "호주", "스위스", "독일", "헝가리", "싱가포르", "말레이시아", "태국", "기타"] },
           { name: "cert_level", q: "2. 현재 자격 수준:", opts: ["EMT-Basic / EMT-1", "EMT-Intermediate / EMT-2 / AEMT", "Paramedic / EMT-P", "간호사 / 의사 (병원 전)", "기타"] },
           { name: "experience", q: "3. EMS 경험 연수:", opts: ["1년 미만", "1–5년", "6–10년", "11–15년", "15년 이상"] },
           { name: "education", q: "4. 최고 학력:", opts: ["고등학교 / 직업 훈련", "전문학사", "학사", "석사 이상"] },
@@ -684,9 +690,9 @@
         lk_mds: ["1<br>أبداً", "2<br>نادراً", "3<br>أحياناً", "4<br>غالباً", "5<br>دائماً"],
 
         demo: [
-          { name: "country", q: "1. بلد الممارسة:", opts: ["تايوان", "كوريا الجنوبية", "اليابان", "السعودية", "الأردن", "بريطانيا", "أمريكا", "أستراليا", "كندا", "أخرى"] },
+          { name: "country", q: "1. بلد الممارسة:", opts: ["تايوان", "كوريا الجنوبية", "اليابان", "السعودية", "الأردن", "أمريكا", "أستراليا", "سويسرا", "ألمانيا", "المجر", "سنغافورة", "ماليزيا", "تايلاند", "أخرى"] },
           { name: "cert_level", q: "2. مستوى الشهادة الحالي:", opts: ["EMT-Basic / EMT-1", "EMT-Intermediate / EMT-2 / AEMT", "Paramedic / EMT-P", "ممرض / طبيب (قبل المستشفى)", "أخرى"] },
-          { name: "experience", q: "3. سنوات الخبرة في EMS:", opts: ["أقل من سنة", "1–5 سنوات", "6–10 سنوات", "8-10 سنة", "أكثر من 15 سنة"] },
+          { name: "experience", q: "3. سنوات الخبرة في EMS:", opts: ["أقل من سنة", "1–5 سنوات", "6–10 سنوات", "11–15 سنة", "أكثر من 15 سنة"] },
           { name: "education", q: "4. أعلى مستوى تعليمي:", opts: ["ثانوي / تدريب مهني", "دبلوم", "بكالوريوس", "ماجستير فأعلى"] },
           { name: "pall_training", q: "5. هل تلقيت تدريباً محدداً في الرعاية التلطيفية؟", opts: ["لا، أبداً", "نعم، إشارة مختصرة في التدريب الأولي (< 4 ساعات)", "نعم، دورة تعليم مستمر متخصصة (> 4 ساعات)"] },
           { name: "religion", q: "6. الانتماء الديني:", opts: ["لا يوجد / إلحاد / لاأدرية", "بوذية / طاوية", "إسلام", "مسيحية (بروتستانتية / كاثوليكية)", "أخرى"] }
@@ -753,6 +759,366 @@
           "19. أشعر أن نظام EMS لا يعترف بتوفير ميتة كريمة كمقياس للنجاح.",
           "20. أحمل العبء العاطفي لقرارات الإنعاش هذه معي إلى المنزل."
         ]
+      },
+
+      // ── DEUTSCH (DRAFT — pending review by national coordinators) ───────
+      de: {
+        t_main: "Umfrage zur präklinischen Versorgung am Lebensende",
+        t_sec1: "Abschnitt 1: Einführung und Einwilligung",
+        t_proj_title_lbl: "Projekttitel",
+        t_proj_title: "Prehospital End-of-Life Autonomy, Culture and Ethics (PEACE)",
+        t_pi_lbl: "Studienleitung",
+        t_pi: piInformation,
+        t_desc_lbl: "Beschreibung",
+        t_desc: "Sie sind eingeladen, an einer Forschungsstudie teilzunehmen, die untersucht, wie Rettungsdienstpersonal in verschiedenen Kulturen Entscheidungen über den Abbruch von Reanimationsmaßnahmen und über DNACPR-Verfügungen trifft. Die Umfrage beleuchtet den Konflikt zwischen rechtlichen Vorgaben, dem Druck durch Angehörige und kulturellen Werten.",
+        t_conf_lbl: "Vertraulichkeit und Ethik",
+        t_conf_list: "<li>Die Teilnahme ist freiwillig und anonym.</li><li>Es werden keine personenbezogenen Daten (z. B. Namen oder IP-Adressen) berichtet.</li><li>Die Bearbeitung dauert voraussichtlich 12–15 Minuten.</li><li>Die Daten werden ausschließlich für wissenschaftliche Auswertungen verwendet.</li>",
+        t_irb_lbl: "Ethikvotum",
+        t_irb_text: "Diese Studie wurde von der Ethikkommission genehmigt (Genehmigungsnummer: ECKIRB1150308).",
+        t_elig_lbl: "Teilnahmevoraussetzungen",
+        t_elig_text: "Mit dem Fortfahren bestätigen Sie, dass Sie derzeit eine anerkannte Qualifikation im Rettungsdienst besitzen (z. B. Rettungssanitäter/in, Notfallsanitäter/in, Pflegefachperson oder Notärztin/Notarzt) und aktiv in der präklinischen Versorgung tätig sind.",
+        t_consent_lbl: "Einwilligung",
+        t_consent_text: "Ich habe die obigen Studieninformationen gelesen und verstanden. Mit dem Fortfahren erkläre ich mich freiwillig zur Teilnahme an dieser Studie bereit.",
+        btn_agree: "Ich stimme der Teilnahme zu",
+        btn_decline: "Ich lehne ab",
+        msg_decline_title: "Teilnahme abgelehnt",
+        msg_decline_text: "Vielen Dank für Ihre Zeit. Sie haben sich gegen eine Teilnahme entschieden. Sie können dieses Fenster nun schließen.",
+        msg_thanks_title: "Vielen Dank!",
+        msg_thanks_text: "Ihre Antworten wurden erfolgreich gespeichert. Wir danken Ihnen herzlich für Ihren Beitrag zu dieser Studie.",
+
+        t_sec2: "Abschnitt 2: Angaben zur Person",
+        t_sec3: "Abschnitt 3: Klinische Fallvignetten",
+        t_sec3_inst: "Bitte lesen Sie jedes Szenario sorgfältig. Gehen Sie davon aus, dass Sie die Einsatzleitung vor Ort haben. Antworten Sie so, wie es der Realität Ihres Arbeitsumfelds entspricht — was Sie am wahrscheinlichsten tun würden — und nicht nur, was im Lehrbuch steht.",
+        t_sec4: "Abschnitt 4: Skala zur rechtlichen Sicherheit",
+        t_sec5: "Abschnitt 5: Modifizierter PARPACT — Kompetenz und Einstellungen",
+        t_sec5_desc: "Teil A: Bewerten Sie Ihr Selbstvertrauen. (1 = sehr gering; 5 = sehr hoch)",
+        t_sec6: "Abschnitt 6: Skala zur moralischen Belastung für Rettungsdienstpersonal",
+        t_sec6_desc: "In meiner präklinischen Tätigkeit fühle ich mich belastet, weil … (1 = nie; 5 = sehr häufig)",
+        t_sec7: "Abschnitt 7: Offene Anmerkungen",
+        t_q7_1: "Gibt es einen bestimmten Fall oder ein Hindernis im Zusammenhang mit der Versorgung am Lebensende, der/das Ihnen in Erinnerung geblieben ist?",
+        btn_submit: "Umfrage absenden",
+
+        lk_5: ["1<br>Stimme überhaupt nicht zu", "2<br>Stimme nicht zu", "3<br>Neutral", "4<br>Stimme zu", "5<br>Stimme voll zu"],
+        lk_conf: ["1<br>Sehr gering", "2", "3", "4", "5<br>Sehr hoch"],
+        lk_tf: ["Richtig", "Falsch", "Unsicher"],
+        lk_mds: ["1<br>Nie", "2<br>Selten", "3<br>Manchmal", "4<br>Häufig", "5<br>Sehr häufig"],
+
+        demo: [
+          { name: "country", q: "1. Land Ihrer Tätigkeit:", opts: ["Taiwan", "Südkorea", "Japan", "Saudi-Arabien", "Jordanien", "USA", "Australien", "Schweiz", "Deutschland", "Ungarn", "Singapur", "Malaysia", "Thailand", "Anderes"] },
+          { name: "cert_level", q: "2. Aktuelle Qualifikation:", opts: [
+            "Rettungshelfer/in / Rettungssanitäter/in (Basisstufe)",
+            "Mittlere Stufe (z. B. Rettungssanitäter/in mit erweiterten Kompetenzen)",
+            "Notfallsanitäter/in / Rettungssanitäter/in HF (Paramedic)",
+            "Pflegefachperson / Ärztin, Arzt (präklinisch)",
+            "Andere"
+          ]},
+          { name: "experience", q: "3. Berufserfahrung im Rettungsdienst:", opts: ["Weniger als 1 Jahr", "1–5 Jahre", "6–10 Jahre", "11–15 Jahre", "Mehr als 15 Jahre"] },
+          { name: "education", q: "4. Höchster Bildungsabschluss:", opts: ["Schulabschluss / Berufsausbildung", "Höhere Fachschule / Diplom", "Bachelor", "Master oder höher"] },
+          { name: "pall_training", q: "5. Haben Sie eine spezifische Ausbildung in Palliativversorgung erhalten?", opts: ["Nein, nie", "Ja, kurz in der Grundausbildung erwähnt (< 4 Stunden)", "Ja, spezielle Fortbildung (> 4 Stunden)"] },
+          { name: "religion", q: "6. Religionszugehörigkeit:", opts: ["Keine / Atheist/in / Agnostiker/in", "Buddhismus / Daoismus", "Islam", "Christentum (evangelisch / katholisch)", "Andere"] }
+        ],
+
+        vignettes: [
+          {
+            title: "Szenario 1: Gültige DNACPR-Verfügung vs. Konflikt mit Angehörigen",
+            desc: "<b>Die Situation:</b> Sie treffen in der Wohnung eines 78-jährigen Mannes mit Lungenkrebs im Endstadium ein, der einen Herz-Kreislauf-Stillstand erlitten hat.<br><br><b>Das Dokument:</b> Eine gültige DNACPR-Verfügung (keine Reanimation) wird vorgelegt und bestätigt.<br><br><b>Der Konflikt:</b> Der Sohn des Patienten ist sehr aufgewühlt, weint und fordert aggressiv: <em>\"Retten Sie meinen Vater! Reanimieren Sie ihn sofort, sonst verklage ich Sie!\"</em>",
+            q1: "F1.1 Was ist Ihre unmittelbare Maßnahme?",
+            opts1: ["Sofort die volle Reanimation beginnen und transportieren.", "Eine „Slow Code“-Reanimation (symbolische/unwirksame Reanimation) durchführen, um die Familie zu beruhigen, dann transportieren.", "Auf die Reanimation verzichten und die DNACPR-Verfügung befolgen.", "Zunächst verhandeln, aber reanimieren, wenn die Familie darauf besteht."],
+            q2: "F1.2 Ich bin zuversichtlich, dass mich mein Rechtssystem schützen würde, wenn ich in dieser Situation keine Reanimation beginne."
+          },
+          {
+            title: "Szenario 2: Kein Dokument vs. „Lasst sie gehen“",
+            desc: "<b>Die Situation:</b> Eine 85-jährige Frau mit schwerer Demenz und Multiorganversagen wird pulslos im Bett aufgefunden. Sie ist gebrechlich und bettlägerig.<br><br><b>Das Dokument:</b> Vor Ort ist keine schriftliche DNACPR-Verfügung auffindbar.<br><br><b>Der Konflikt:</b> Die Familie sagt Ihnen ruhig: <em>\"Sie hat genug gelitten. Wir haben uns alle darauf geeinigt, sie gehen zu lassen. Bitte quälen Sie sie nicht mit einer Reanimation.\"</em>",
+            q1: "F2.1 Was ist Ihre unmittelbare Maßnahme?",
+            opts1: ["Sofort mit der Reanimation beginnen, da keine schriftliche Dokumentation vorliegt.", "Auf die Reanimation verzichten, gestützt auf den mündlichen Wunsch der Familie und meine klinische Einschätzung.", "Die Leitstelle / eine Ärztin bzw. einen Arzt kontaktieren, um die Freigabe für den Verzicht einzuholen."],
+            q2: "F2.2 Ich fürchte rechtliche Konsequenzen, wenn ich die Reanimation allein aufgrund eines mündlichen Wunsches unterlasse."
+          },
+          {
+            title: "Szenario 3: Druck durch das System und öffentliche Beobachtung",
+            desc: "<b>Die Situation:</b> Ein Herz-Kreislauf-Stillstand ereignet sich an einem öffentlichen Ort. Der Patient scheint unheilbar krank zu sein und hat eine gültige DNACPR-Verfügung.<br><br><b>Der Druck:</b> Umstehende filmen Sie mit ihren Smartphones. Ihre Leitstelle funkt: <em>\"Wir bekommen dazu Anrufe. Die Familie ist schwierig. Transportieren Sie einfach, um Beschwerden / Medienprobleme zu vermeiden.\"</em>",
+            q1: "F3.1 Was ist Ihre unmittelbare Maßnahme?",
+            opts1: ["Der Anweisung der Leitstelle folgen: Reanimation beginnen und transportieren, um Ärger zu vermeiden.", "Einen „Show Code“ durchführen: eine Reanimation vortäuschen, während der Patient verladen wird.", "Standhaft bleiben: unter Verweis auf die gültige DNACPR-Verfügung trotz des Drucks keine Reanimation beginnen."],
+            q2: "F3.2 Meine Organisation unterstützt mich, wenn ich ethisch richtige, aber unpopuläre Entscheidungen treffe."
+          }
+        ],
+
+        legal: [
+          "1. Ich kenne den rechtlichen Status von DNACPR-Verfügungen in meinem Zuständigkeitsbereich.",
+          "2. Ich kenne meine Befugnis, auf eine Reanimation zu verzichten.",
+          "3. Ich fürchte disziplinarische Maßnahmen, wenn ich eine DNACPR-Verfügung befolge.",
+          "4. Meine Organisation würde mich unterstützen, wenn eine Beschwerde eingereicht würde."
+        ],
+
+        parpact_conf: [
+          "1. Ich fühle mich sicher darin, schlechte Nachrichten zu überbringen / der Familie einen Todesfall mitzuteilen.",
+          "2. Ich fühle mich sicher im Umgang mit einem verärgerten Angehörigen, der mit meiner Entscheidung nicht einverstanden ist.",
+          "3. Ich fühle mich sicher darin, der Familie Anzeichen des Sterbens, wie z. B. Schnappatmung, zu erklären.",
+          "4. Ich fühle mich sicher darin, zu beurteilen, wann eine Reanimation medizinisch aussichtslos ist.",
+          "5. Ich fühle mich sicher im Umgang mit den kulturellen oder religiösen Bedürfnissen der Familie eines sterbenden Patienten."
+        ],
+
+        mds: [
+          "1. Ich muss bei einem Patienten reanimieren, von dem ich weiß, dass er keine Überlebenschance hat.",
+          "2. Ich muss eine Reanimation nur beginnen, um rechtliche Konsequenzen zu vermeiden (Defensivmedizin).",
+          "3. Ich muss Forderungen der Familie nachkommen, auch wenn sie medizinischen Indikationen widersprechen.",
+          "4. Ich führe „Slow Codes“ oder „Show Codes“ (vorgetäuschte Reanimation) durch, um die Anwesenden zufriedenzustellen.",
+          "5. Ich erlebe, dass Patienten schmerzhafte Maßnahmen erhalten, die nur ihren Sterbeprozess verlängern.",
+          "6. Mir fehlt die rechtliche Befugnis, eine Reanimation abzubrechen, selbst wenn ich weiß, dass sie aussichtslos ist.",
+          "7. Ich werde von einer Ärztin / einem Arzt oder der Leitstelle angewiesen, Maßnahmen durchzuführen, die ich für unethisch halte.",
+          "8. Ich muss in unsicheren oder würdelosen Umgebungen reanimieren (z. B. an belebten öffentlichen Orten), in denen keine Privatsphäre möglich ist.",
+          "9. Ich kann der Familie wegen Zeitdrucks oder Vorgaben der Leitstelle keine ausreichende emotionale Unterstützung geben.",
+          "10. Ich habe das Gefühl, dass meine Organisation die Vermeidung von Beschwerden über die Würde des Patienten stellt.",
+          "11. Ich muss einen Patienten transportieren, der zu Hause hätte sterben dürfen.",
+          "12. Ich erlebe, dass gültige DNACPR-Verfügungen wegen Konflikten mit der Familie missachtet werden.",
+          "13. Mir fehlt die Ausbildung, um Symptome am Lebensende wie Atemnot oder Unruhe zu behandeln.",
+          "14. Ich fühle mich hilflos in der Kommunikation mit trauernden Familien.",
+          "15. Ich mache mir Sorgen, von Umstehenden aufgenommen oder gefilmt zu werden, während ich ethische Entscheidungen treffe.",
+          "16. Ich empfinde einen Konflikt zwischen meinen persönlichen Werten und den beruflichen Vorgaben.",
+          "17. Ich muss die Familie mit der verstorbenen Person ohne angemessene Übergabe oder Unterstützung allein lassen.",
+          "18. Ich beobachte Kolleginnen und Kollegen, die die Würde des Patienten missachten.",
+          "19. Ich habe das Gefühl, dass das Rettungsdienstsystem einen guten Tod nicht als Erfolg anerkennt.",
+          "20. Ich trage die emotionale Last dieser Reanimationsentscheidungen mit nach Hause."
+        ]
+      },
+
+      // ── MAGYAR (DRAFT — pending review by national coordinator) ─────────
+      hu: {
+        t_main: "Felmérés a prehospitális életvégi ellátásról",
+        t_sec1: "1. rész: Bevezetés és beleegyezés",
+        t_proj_title_lbl: "A projekt címe",
+        t_proj_title: "Prehospital End-of-Life Autonomy, Culture and Ethics (PEACE)",
+        t_pi_lbl: "Vezető kutatók",
+        t_pi: piInformation,
+        t_desc_lbl: "Leírás",
+        t_desc: "Meghívjuk Önt egy kutatásban való részvételre, amely azt vizsgálja, hogyan hoznak döntéseket a különböző kultúrákban dolgozó mentőszolgálati szakemberek az újraélesztés befejezéséről és a DNACPR-rendelkezésekről. A felmérés a jogi előírások, a családi nyomás és a kulturális értékek közötti konfliktust vizsgálja.",
+        t_conf_lbl: "Titoktartás és etika",
+        t_conf_list: "<li>A részvétel önkéntes és névtelen.</li><li>Személyazonosításra alkalmas adatot (pl. nevet vagy IP-címet) nem közlünk.</li><li>A kitöltés várható ideje 12–15 perc.</li><li>Az adatokat kizárólag tudományos elemzésre használjuk fel.</li>",
+        t_irb_lbl: "Etikai engedély",
+        t_irb_text: "A vizsgálatot az etikai bizottság jóváhagyta (engedélyszám: ECKIRB1150308).",
+        t_elig_lbl: "Részvételi feltételek",
+        t_elig_text: "A folytatással megerősíti, hogy jelenleg minősített mentőszolgálati szakember (pl. mentőápoló, mentőtiszt, ápoló vagy orvos), és aktívan dolgozik a prehospitális ellátásban.",
+        t_consent_lbl: "Beleegyezés",
+        t_consent_text: "Elolvastam és megértettem a fenti tájékoztatót. A folytatással önkéntesen hozzájárulok a kutatásban való részvételhez.",
+        btn_agree: "Hozzájárulok a részvételhez",
+        btn_decline: "Nem kívánok részt venni",
+        msg_decline_title: "Részvétel elutasítva",
+        msg_decline_text: "Köszönjük az idejét. Ön úgy döntött, hogy nem vesz részt a vizsgálatban. Az ablakot most bezárhatja.",
+        msg_thanks_title: "Köszönjük!",
+        msg_thanks_text: "Válaszait sikeresen rögzítettük. Nagyra értékeljük hozzájárulását a kutatáshoz.",
+
+        t_sec2: "2. rész: Demográfiai adatok",
+        t_sec3: "3. rész: Klinikai esetleírások",
+        t_sec3_inst: "Kérjük, figyelmesen olvassa el az egyes eseteket. Tételezze fel, hogy Ön a helyszínen a vezető ellátó. Válaszát a munkakörnyezete valósága alapján adja meg — azt, amit a legvalószínűbben tenne —, ne csak azt, amit a tankönyv ír.",
+        t_sec4: "4. rész: Jogi magabiztosság skála",
+        t_sec5: "5. rész: Módosított PARPACT — kompetencia és attitűdök",
+        t_sec5_desc: "A rész: Értékelje magabiztosságát. (1 = nagyon alacsony; 5 = nagyon magas)",
+        t_sec6: "6. rész: Morális distressz skála mentőszolgálati dolgozók számára",
+        t_sec6_desc: "Prehospitális munkám során megterhelőnek érzem, hogy … (1 = soha; 5 = nagyon gyakran)",
+        t_sec7: "7. rész: Egyéb megjegyzések",
+        t_q7_1: "Van olyan konkrét eset vagy akadály az életvégi ellátással kapcsolatban, amely megmaradt az emlékezetében?",
+        btn_submit: "Kérdőív beküldése",
+
+        lk_5: ["1<br>Egyáltalán nem értek egyet", "2<br>Nem értek egyet", "3<br>Semleges", "4<br>Egyetértek", "5<br>Teljesen egyetértek"],
+        lk_conf: ["1<br>Nagyon alacsony", "2", "3", "4", "5<br>Nagyon magas"],
+        lk_tf: ["Igaz", "Hamis", "Nem tudom"],
+        lk_mds: ["1<br>Soha", "2<br>Ritkán", "3<br>Néha", "4<br>Gyakran", "5<br>Nagyon gyakran"],
+
+        demo: [
+          { name: "country", q: "1. Munkavégzés országa:", opts: ["Tajvan", "Dél-Korea", "Japán", "Szaúd-Arábia", "Jordánia", "USA", "Ausztrália", "Svájc", "Németország", "Magyarország", "Szingapúr", "Malajzia", "Thaiföld", "Egyéb"] },
+          { name: "cert_level", q: "2. Jelenlegi képesítés:", opts: [
+            "Alapszintű mentő (pl. mentőápoló, alapszint)",
+            "Középszintű mentő (pl. emelt szintű mentőápoló)",
+            "Mentőtiszt (paramedic)",
+            "Ápoló / orvos (prehospitális)",
+            "Egyéb"
+          ]},
+          { name: "experience", q: "3. Mentőszolgálati tapasztalat:", opts: ["Kevesebb mint 1 év", "1–5 év", "6–10 év", "11–15 év", "Több mint 15 év"] },
+          { name: "education", q: "4. Legmagasabb iskolai végzettség:", opts: ["Középiskola / szakképzés", "Felsőfokú szakképzés / oklevél", "Alapképzés (BSc)", "Mesterképzés (MSc) vagy magasabb"] },
+          { name: "pall_training", q: "5. Részesült-e kifejezetten palliatív ellátási képzésben?", opts: ["Nem, soha", "Igen, röviden az alapképzés során (< 4 óra)", "Igen, célzott továbbképzésen (> 4 óra)"] },
+          { name: "religion", q: "6. Vallási hovatartozás:", opts: ["Nincs / ateista / agnosztikus", "Buddhizmus / taoizmus", "Iszlám", "Kereszténység (protestáns / katolikus)", "Egyéb"] }
+        ],
+
+        vignettes: [
+          {
+            title: "1. eset: Érvényes DNACPR kontra családi konfliktus",
+            desc: "<b>A helyszín:</b> Egy 78 éves, végstádiumú tüdőrákban szenvedő férfi otthonába érkezik, aki keringésmegállásban van.<br><br><b>A dokumentum:</b> Bemutatnak és megerősítenek egy érvényes DNACPR (ne kezdjenek újraélesztést) rendelkezést.<br><br><b>A konfliktus:</b> A beteg fia rendkívül felindult, sír, és agresszívan követeli: <em>\"Mentsék meg az apámat! Azonnal kezdjék el az újraélesztést, különben beperelem önöket!\"</em>",
+            q1: "K1.1 Mi az azonnali teendője?",
+            opts1: ["Azonnal teljes újraélesztést kezdek, és szállítom a beteget.", "„Slow code”-ot végzek (jelképes/hatástalan újraélesztés) a család megnyugtatására, majd szállítom a beteget.", "Nem kezdek újraélesztést, és követem a DNACPR-rendelkezést.", "Először tárgyalok, de ha a család kitart, megkezdem az újraélesztést."],
+            q2: "K1.2 Bízom abban, hogy a jogrendszer megvédene, ha ebben a helyzetben nem kezdenék újraélesztést."
+          },
+          {
+            title: "2. eset: Nincs dokumentum kontra „Hagyják elmenni”",
+            desc: "<b>A helyszín:</b> Egy 85 éves, súlyos demenciában és többszervi elégtelenségben szenvedő nőt pulzus nélkül találnak az ágyában. Gyenge, ágyhoz kötött.<br><br><b>A dokumentum:</b> A helyszínen nem található írásos DNACPR-rendelkezés.<br><br><b>A konfliktus:</b> A család nyugodtan közli: <em>\"Eleget szenvedett. Mindannyian megegyeztünk, hogy hagyjuk elmenni. Kérjük, ne kínozzák újraélesztéssel.\"</em>",
+            q1: "K2.1 Mi az azonnali teendője?",
+            opts1: ["Azonnal újraélesztést kezdek, mert nincs írásos dokumentum.", "Nem kezdek újraélesztést a család szóbeli kérése és a klinikai megítélésem alapján.", "Felveszem a kapcsolatot az irányítással / egy orvossal, hogy engedélyt kérjek az újraélesztés mellőzésére."],
+            q2: "K2.2 Tartok a jogi felelősségtől, ha pusztán szóbeli kérés alapján hagyom abba az újraélesztést."
+          },
+          {
+            title: "3. eset: Rendszerszintű nyomás és nyilvános figyelem",
+            desc: "<b>A helyszín:</b> Keringésmegállás történik egy nyilvános helyen. A beteg láthatóan végstádiumú, és érvényes DNACPR-rendelkezéssel rendelkezik.<br><br><b>A nyomás:</b> A bámészkodók okostelefonnal filmezik Önt. A mentésirányítás rádión közli: <em>\"Hívásokat kapunk emiatt. A család nehéz. Csak szállítsák el, hogy elkerüljük a panaszokat / a médiafigyelmet.\"</em>",
+            q1: "K3.1 Mi az azonnali teendője?",
+            opts1: ["Követem az irányítás utasítását: újraélesztést kezdek és szállítok, hogy elkerüljem a bajt.", "„Show code”-ot végzek: újraélesztést színlelek, miközben a beteget beemeljük.", "Kitartok: a nyomás ellenére sem kezdek újraélesztést, az érvényes DNACPR-re hivatkozva."],
+            q2: "K3.2 A munkáltatóm támogat, amikor etikailag helyes, de népszerűtlen döntést hozok."
+          }
+        ],
+
+        legal: [
+          "1. Ismerem a DNACPR-rendelkezések jogi státuszát a saját illetékességi területemen.",
+          "2. Ismerem a jogkörömet az újraélesztés mellőzésére.",
+          "3. Tartok a fegyelmi következményektől, ha betartok egy DNACPR-rendelkezést.",
+          "4. A munkáltatóm támogatna, ha panaszt tennének ellenem."
+        ],
+
+        parpact_conf: [
+          "1. Magabiztosnak érzem magam a rossz hír / a halál közlésében a családdal.",
+          "2. Magabiztosnak érzem magam egy dühös, a döntésemmel nem egyetértő hozzátartozó kezelésében.",
+          "3. Magabiztosnak érzem magam a haldoklás jeleinek (pl. agonális légzés) elmagyarázásában a családnak.",
+          "4. Magabiztosnak érzem magam annak megítélésében, mikor orvosilag hiábavaló az újraélesztés.",
+          "5. Magabiztosnak érzem magam egy haldokló beteg családjának kulturális vagy vallási szükségleteinek kezelésében."
+        ],
+
+        mds: [
+          "1. Olyan betegnél kell újraélesztést végeznem, akiről tudom, hogy nincs esélye a túlélésre.",
+          "2. Kizárólag a jogi következmények elkerülése érdekében kell újraélesztést kezdenem (defenzív medicina).",
+          "3. A család kéréseit akkor is teljesítenem kell, ha azok ellentétesek az orvosi javallattal.",
+          "4. „Slow code”-ot vagy „show code”-ot (színlelt újraélesztést) végzek, hogy a jelenlévőket megnyugtassam.",
+          "5. Azt látom, hogy a betegek fájdalmas beavatkozásokat kapnak, amelyek csak meghosszabbítják a haldoklásukat.",
+          "6. Nincs jogi felhatalmazásom az újraélesztés leállítására, még akkor sem, ha tudom, hogy hiábavaló.",
+          "7. Egy orvos vagy az irányítás olyan tevékenységek elvégzésére utasít, amelyeket etikátlannak tartok.",
+          "8. Nem biztonságos vagy méltatlan környezetben kell újraélesztést végeznem (pl. zsúfolt nyilvános helyen), ahol nincs lehetőség a magánszférára.",
+          "9. Az időnyomás vagy az irányítás elvárásai miatt nem tudok megfelelő érzelmi támogatást nyújtani a családnak.",
+          "10. Úgy érzem, a munkáltatóm fontosabbnak tartja a panaszok elkerülését, mint a beteg méltóságát.",
+          "11. Olyan beteget kell elszállítanom, akit hagyni kellett volna otthon meghalni.",
+          "12. Azt látom, hogy érvényes DNACPR-rendelkezéseket figyelmen kívül hagynak családi konfliktus miatt.",
+          "13. Nincs elegendő képzésem az életvégi tünetek (pl. nehézlégzés, nyugtalanság) kezeléséhez.",
+          "14. Tehetetlennek érzem magam a gyászoló családokkal való kommunikációban.",
+          "15. Aggódom amiatt, hogy a bámészkodók felvételt készítenek rólam, miközben etikai döntéseket hozok.",
+          "16. Ellentétet érzek a személyes értékeim és a szakmai protokollok között.",
+          "17. Megfelelő átadás vagy támogatás nélkül kell magára hagynom a családot az elhunyttal.",
+          "18. Azt látom, hogy kollégáim a beteg méltóságát figyelmen kívül hagyva járnak el.",
+          "19. Úgy érzem, a mentőszolgálati rendszer nem tekinti sikernek a jó halál biztosítását.",
+          "20. Ezeknek az újraélesztési döntéseknek az érzelmi terhét hazaviszem magammal."
+        ]
+      },
+
+      // ── ภาษาไทย (DRAFT — pending review by national coordinator) ────────
+      th: {
+        t_main: "แบบสำรวจการดูแลระยะสุดท้ายของชีวิตในงานการแพทย์ฉุกเฉินก่อนถึงโรงพยาบาล",
+        t_sec1: "ส่วนที่ 1: บทนำและการให้ความยินยอม",
+        t_proj_title_lbl: "ชื่อโครงการ",
+        t_proj_title: "Prehospital End-of-Life Autonomy, Culture and Ethics (PEACE)",
+        t_pi_lbl: "หัวหน้าโครงการวิจัย",
+        t_pi: piInformation,
+        t_desc_lbl: "คำอธิบาย",
+        t_desc: "ท่านได้รับเชิญให้เข้าร่วมการศึกษาวิจัยที่เปรียบเทียบการตัดสินใจของผู้ปฏิบัติการด้านการแพทย์ฉุกเฉินในวัฒนธรรมต่าง ๆ เกี่ยวกับการยุติการช่วยฟื้นคืนชีพและคำสั่งไม่ให้ช่วยฟื้นคืนชีพ (DNACPR) แบบสำรวจนี้ศึกษาความขัดแย้งระหว่างข้อกำหนดทางกฎหมาย แรงกดดันจากครอบครัว และค่านิยมทางวัฒนธรรม",
+        t_conf_lbl: "การรักษาความลับและจริยธรรม",
+        t_conf_list: "<li>การเข้าร่วมเป็นไปโดยสมัครใจและไม่ระบุตัวตน</li><li>จะไม่มีการรายงานข้อมูลที่สามารถระบุตัวบุคคลได้ (เช่น ชื่อ หรือที่อยู่ IP)</li><li>ใช้เวลาตอบประมาณ 12–15 นาที</li><li>ข้อมูลจะถูกนำไปใช้เพื่อการวิเคราะห์ทางวิชาการเท่านั้น</li>",
+        t_irb_lbl: "การรับรองจริยธรรมการวิจัย",
+        t_irb_text: "การศึกษานี้ได้รับการรับรองจากคณะกรรมการจริยธรรมการวิจัย (เลขที่รับรอง: ECKIRB1150308)",
+        t_elig_lbl: "คุณสมบัติผู้เข้าร่วม",
+        t_elig_text: "การดำเนินการต่อถือว่าท่านยืนยันว่าท่านเป็นผู้ปฏิบัติการด้านการแพทย์ฉุกเฉินที่ได้รับการรับรองในปัจจุบัน (เช่น พนักงานฉุกเฉินการแพทย์ นักปฏิบัติการฉุกเฉินการแพทย์ (paramedic) พยาบาล หรือแพทย์) และยังปฏิบัติงานด้านการดูแลผู้ป่วยก่อนถึงโรงพยาบาลอยู่",
+        t_consent_lbl: "การให้ความยินยอม",
+        t_consent_text: "ข้าพเจ้าได้อ่านและเข้าใจข้อมูลการศึกษาข้างต้นแล้ว การดำเนินการต่อถือว่าข้าพเจ้ายินยอมเข้าร่วมการวิจัยนี้โดยสมัครใจ",
+        btn_agree: "ข้าพเจ้ายินยอมเข้าร่วม",
+        btn_decline: "ข้าพเจ้าไม่ยินยอม",
+        msg_decline_title: "ปฏิเสธการเข้าร่วม",
+        msg_decline_text: "ขอบคุณที่สละเวลา ท่านได้เลือกที่จะไม่เข้าร่วมการศึกษานี้ ท่านสามารถปิดหน้าต่างนี้ได้",
+        msg_thanks_title: "ขอบคุณ!",
+        msg_thanks_text: "คำตอบของท่านได้รับการบันทึกเรียบร้อยแล้ว เราขอขอบคุณอย่างยิ่งสำหรับการมีส่วนร่วมในการศึกษานี้",
+
+        t_sec2: "ส่วนที่ 2: ข้อมูลทั่วไป",
+        t_sec3: "ส่วนที่ 3: สถานการณ์ทางคลินิก",
+        t_sec3_inst: "โปรดอ่านแต่ละสถานการณ์อย่างละเอียด สมมติว่าท่านเป็นผู้นำทีมปฏิบัติการ ณ จุดเกิดเหตุ โปรดตอบตามความเป็นจริงในสภาพแวดล้อมการทำงานของท่าน — สิ่งที่ท่านน่าจะทำมากที่สุด — ไม่ใช่เพียงสิ่งที่ตำราเขียนไว้",
+        t_sec4: "ส่วนที่ 4: แบบวัดความมั่นใจด้านกฎหมาย",
+        t_sec5: "ส่วนที่ 5: PARPACT ฉบับปรับปรุง — สมรรถนะและทัศนคติ",
+        t_sec5_desc: "ส่วน A: โปรดประเมินระดับความมั่นใจของท่าน (1 = ต่ำมาก; 5 = สูงมาก)",
+        t_sec6: "ส่วนที่ 6: แบบวัดความทุกข์ทางศีลธรรมสำหรับบุคลากรการแพทย์ฉุกเฉิน",
+        t_sec6_desc: "ในการปฏิบัติงานก่อนถึงโรงพยาบาล ข้าพเจ้ารู้สึกทุกข์ใจเพราะ… (1 = ไม่เคย; 5 = บ่อยมาก)",
+        t_sec7: "ส่วนที่ 7: ความคิดเห็นเพิ่มเติม",
+        t_q7_1: "มีกรณีหรืออุปสรรคเฉพาะเกี่ยวกับการดูแลระยะสุดท้ายของชีวิตที่ท่านยังจดจำได้หรือไม่",
+        btn_submit: "ส่งแบบสำรวจ",
+
+        lk_5: ["1<br>ไม่เห็นด้วยอย่างยิ่ง", "2<br>ไม่เห็นด้วย", "3<br>เฉย ๆ", "4<br>เห็นด้วย", "5<br>เห็นด้วยอย่างยิ่ง"],
+        lk_conf: ["1<br>ต่ำมาก", "2", "3", "4", "5<br>สูงมาก"],
+        lk_tf: ["ถูก", "ผิด", "ไม่แน่ใจ"],
+        lk_mds: ["1<br>ไม่เคย", "2<br>นาน ๆ ครั้ง", "3<br>บางครั้ง", "4<br>บ่อย", "5<br>บ่อยมาก"],
+
+        demo: [
+          { name: "country", q: "1. ประเทศที่ปฏิบัติงาน:", opts: ["ไต้หวัน", "เกาหลีใต้", "ญี่ปุ่น", "ซาอุดีอาระเบีย", "จอร์แดน", "สหรัฐอเมริกา", "ออสเตรเลีย", "สวิตเซอร์แลนด์", "เยอรมนี", "ฮังการี", "สิงคโปร์", "มาเลเซีย", "ไทย", "อื่น ๆ"] },
+          { name: "cert_level", q: "2. ระดับคุณวุฒิปัจจุบัน:", opts: [
+            "ระดับพื้นฐาน (เช่น อาสาสมัครฉุกเฉินการแพทย์ / EMR)",
+            "ระดับกลาง (เช่น พนักงานฉุกเฉินการแพทย์ / EMT)",
+            "นักปฏิบัติการฉุกเฉินการแพทย์ (Paramedic)",
+            "พยาบาล / แพทย์ (ก่อนถึงโรงพยาบาล)",
+            "อื่น ๆ"
+          ]},
+          { name: "experience", q: "3. ประสบการณ์ในงานการแพทย์ฉุกเฉิน:", opts: ["น้อยกว่า 1 ปี", "1–5 ปี", "6–10 ปี", "11–15 ปี", "มากกว่า 15 ปี"] },
+          { name: "education", q: "4. ระดับการศึกษาสูงสุด:", opts: ["มัธยมศึกษา / อาชีวศึกษา", "อนุปริญญา / ประกาศนียบัตร", "ปริญญาตรี", "ปริญญาโทหรือสูงกว่า"] },
+          { name: "pall_training", q: "5. ท่านเคยได้รับการอบรมเฉพาะด้านการดูแลแบบประคับประคองหรือไม่", opts: ["ไม่เคย", "เคย กล่าวถึงสั้น ๆ ในการอบรมเบื้องต้น (< 4 ชั่วโมง)", "เคย ผ่านหลักสูตรการศึกษาต่อเนื่องเฉพาะทาง (> 4 ชั่วโมง)"] },
+          { name: "religion", q: "6. ศาสนา:", opts: ["ไม่นับถือศาสนา / ไม่เชื่อในพระเจ้า / ไม่แน่ใจ", "พุทธ / เต๋า", "อิสลาม", "คริสต์ (โปรเตสแตนต์ / คาทอลิก)", "อื่น ๆ"] }
+        ],
+
+        vignettes: [
+          {
+            title: "สถานการณ์ที่ 1: คำสั่ง DNACPR ที่ถูกต้อง กับความขัดแย้งกับครอบครัว",
+            desc: "<b>สถานการณ์:</b> ท่านไปถึงบ้านของชายอายุ 78 ปี ซึ่งเป็นมะเร็งปอดระยะสุดท้ายและอยู่ในภาวะหัวใจหยุดเต้น<br><br><b>เอกสาร:</b> มีการแสดงและยืนยันแบบฟอร์มคำสั่งไม่ให้ช่วยฟื้นคืนชีพ (DNACPR) ที่ถูกต้อง<br><br><b>ความขัดแย้ง:</b> บุตรชายของผู้ป่วยมีอารมณ์รุนแรง ร้องไห้ และเรียกร้องอย่างก้าวร้าวว่า: <em>\"ช่วยพ่อผมด้วย! ทำ CPR เดี๋ยวนี้ ไม่อย่างนั้นผมจะฟ้องคุณ!\"</em>",
+            q1: "ข้อ 1.1 ท่านจะปฏิบัติอย่างไรในทันที",
+            opts1: ["เริ่ม CPR เต็มรูปแบบทันทีและนำส่งโรงพยาบาล", "ทำ \"slow code\" (CPR เชิงสัญลักษณ์/ไม่มีประสิทธิภาพ) เพื่อให้ครอบครัวสงบลง แล้วจึงนำส่ง", "ไม่ทำ CPR และปฏิบัติตามคำสั่ง DNACPR", "เจรจาก่อน แต่หากครอบครัวยังยืนกราน จึงเริ่ม CPR"],
+            q2: "ข้อ 1.2 ข้าพเจ้ามั่นใจว่าระบบกฎหมายจะคุ้มครองข้าพเจ้า หากข้าพเจ้าไม่เริ่ม CPR ในสถานการณ์นี้"
+          },
+          {
+            title: "สถานการณ์ที่ 2: ไม่มีเอกสาร กับคำขอ \"ปล่อยให้ท่านไปเถอะ\"",
+            desc: "<b>สถานการณ์:</b> พบหญิงอายุ 85 ปี ซึ่งมีภาวะสมองเสื่อมรุนแรงและอวัยวะหลายระบบล้มเหลว นอนอยู่บนเตียงโดยคลำชีพจรไม่ได้ ผู้ป่วยอ่อนแอและติดเตียง<br><br><b>เอกสาร:</b> ไม่พบแบบฟอร์ม DNACPR ที่เป็นลายลักษณ์อักษร ณ จุดเกิดเหตุ<br><br><b>ความขัดแย้ง:</b> ครอบครัวบอกท่านอย่างสงบว่า: <em>\"แม่ทรมานมามากพอแล้ว พวกเราทุกคนตกลงกันแล้วว่าจะปล่อยให้แม่ไป ได้โปรดอย่าทรมานแม่ด้วยการทำ CPR\"</em>",
+            q1: "ข้อ 2.1 ท่านจะปฏิบัติอย่างไรในทันที",
+            opts1: ["เริ่ม CPR ทันที เพราะไม่มีเอกสารเป็นลายลักษณ์อักษร", "ไม่ทำ CPR ตามคำขอด้วยวาจาของครอบครัวและวิจารณญาณทางคลินิก", "ติดต่อศูนย์สั่งการ / แพทย์อำนวยการ เพื่อขออนุญาตยุติการช่วยฟื้นคืนชีพ"],
+            q2: "ข้อ 2.2 ข้าพเจ้ากลัวความรับผิดทางกฎหมาย หากยุติ CPR โดยอาศัยเพียงคำขอด้วยวาจา"
+          },
+          {
+            title: "สถานการณ์ที่ 3: แรงกดดันจากระบบและสายตาสาธารณะ",
+            desc: "<b>สถานการณ์:</b> เกิดภาวะหัวใจหยุดเต้นในที่สาธารณะ ผู้ป่วยดูเหมือนป่วยระยะสุดท้ายและมีคำสั่ง DNACPR ที่ถูกต้อง<br><br><b>แรงกดดัน:</b> คนที่มุงดูกำลังถ่ายวิดีโอท่านด้วยสมาร์ตโฟน ศูนย์สั่งการวิทยุมาว่า: <em>\"มีคนโทรมาเรื่องนี้ ครอบครัวรับมือยาก นำส่งไปเลยเพื่อเลี่ยงการร้องเรียน / ปัญหากับสื่อ\"</em>",
+            q1: "ข้อ 3.1 ท่านจะปฏิบัติอย่างไรในทันที",
+            opts1: ["ทำตามคำสั่งศูนย์สั่งการ: เริ่ม CPR และนำส่งเพื่อเลี่ยงปัญหา", "ทำ \"show code\": แสร้งทำ CPR ขณะเคลื่อนย้ายผู้ป่วยขึ้นรถ", "ยืนหยัด: ไม่เริ่ม CPR โดยอ้างคำสั่ง DNACPR ที่ถูกต้อง แม้จะมีแรงกดดัน"],
+            q2: "ข้อ 3.2 องค์กรของข้าพเจ้าสนับสนุนข้าพเจ้า เมื่อข้าพเจ้าตัดสินใจถูกต้องตามจริยธรรมแม้จะไม่เป็นที่นิยม"
+          }
+        ],
+
+        legal: [
+          "1. ข้าพเจ้าเข้าใจสถานะทางกฎหมายของคำสั่ง DNACPR ในพื้นที่ที่ข้าพเจ้าปฏิบัติงาน",
+          "2. ข้าพเจ้าเข้าใจอำนาจหน้าที่ของข้าพเจ้าในการไม่ทำ CPR",
+          "3. ข้าพเจ้ากลัวการถูกลงโทษทางวินัย หากข้าพเจ้าปฏิบัติตามคำสั่ง DNACPR",
+          "4. องค์กรของข้าพเจ้าจะสนับสนุนข้าพเจ้า หากมีการร้องเรียน"
+        ],
+
+        parpact_conf: [
+          "1. ข้าพเจ้ามั่นใจในการแจ้งข่าวร้าย / แจ้งการเสียชีวิตแก่ครอบครัว",
+          "2. ข้าพเจ้ามั่นใจในการจัดการกับญาติที่โกรธและไม่เห็นด้วยกับการตัดสินใจของข้าพเจ้า",
+          "3. ข้าพเจ้ามั่นใจในการอธิบายอาการของผู้ใกล้เสียชีวิต เช่น การหายใจเฮือก ให้ครอบครัวเข้าใจ",
+          "4. ข้าพเจ้ามั่นใจในการตัดสินว่าเมื่อใดการช่วยฟื้นคืนชีพไม่เกิดประโยชน์ทางการแพทย์",
+          "5. ข้าพเจ้ามั่นใจในการดูแลความต้องการทางวัฒนธรรมหรือศาสนาของครอบครัวผู้ป่วยที่กำลังจะเสียชีวิต"
+        ],
+
+        mds: [
+          "1. ข้าพเจ้าถูกบังคับให้ทำ CPR กับผู้ป่วยที่ข้าพเจ้ารู้ว่าไม่มีโอกาสรอดชีวิต",
+          "2. ข้าพเจ้าต้องเริ่ม CPR เพียงเพื่อป้องกันผลทางกฎหมาย (การแพทย์เชิงป้องกันตนเอง)",
+          "3. ข้าพเจ้าต้องทำตามความต้องการของครอบครัว แม้จะขัดกับข้อบ่งชี้ทางการแพทย์",
+          "4. ข้าพเจ้าทำ slow code หรือ show code (การช่วยฟื้นคืนชีพแบบหลอก) เพื่อให้ผู้ที่อยู่ในเหตุการณ์พอใจ",
+          "5. ข้าพเจ้าเห็นผู้ป่วยได้รับหัตถการที่สร้างความเจ็บปวดซึ่งเพียงยืดกระบวนการตายออกไป",
+          "6. ข้าพเจ้าไม่มีอำนาจตามกฎหมายที่จะยุติการช่วยฟื้นคืนชีพ แม้จะรู้ว่าไม่เกิดประโยชน์",
+          "7. ข้าพเจ้าได้รับคำสั่งจากแพทย์หรือศูนย์สั่งการให้ปฏิบัติสิ่งที่ข้าพเจ้าเห็นว่าผิดจริยธรรม",
+          "8. ข้าพเจ้าต้องทำ CPR ในสภาพแวดล้อมที่ไม่ปลอดภัยหรือไม่สมศักดิ์ศรี (เช่น ที่สาธารณะที่มีผู้คนแออัด) ซึ่งไม่มีความเป็นส่วนตัว",
+          "9. ข้าพเจ้าไม่สามารถให้การสนับสนุนทางจิตใจแก่ครอบครัวได้อย่างเพียงพอ เนื่องจากความกดดันด้านเวลาหรือข้อกำหนดของศูนย์สั่งการ",
+          "10. ข้าพเจ้ารู้สึกว่าองค์กรของข้าพเจ้าให้ความสำคัญกับการเลี่ยงการร้องเรียนมากกว่าศักดิ์ศรีของผู้ป่วย",
+          "11. ข้าพเจ้าถูกบังคับให้นำส่งผู้ป่วยที่ควรได้รับอนุญาตให้เสียชีวิตที่บ้าน",
+          "12. ข้าพเจ้าเห็นคำสั่ง DNACPR ที่ถูกต้องถูกเพิกเฉยเพราะความขัดแย้งกับครอบครัว",
+          "13. ข้าพเจ้าขาดการฝึกอบรมที่เพียงพอในการจัดการอาการระยะสุดท้าย เช่น อาการหอบเหนื่อยหรือกระสับกระส่าย",
+          "14. ข้าพเจ้ารู้สึกไร้ความสามารถเมื่อต้องสื่อสารกับครอบครัวที่กำลังโศกเศร้า",
+          "15. ข้าพเจ้ากังวลว่าจะถูกคนรอบข้างบันทึกภาพหรือวิดีโอขณะตัดสินใจเชิงจริยธรรม",
+          "16. ข้าพเจ้ารู้สึกขัดแย้งระหว่างค่านิยมส่วนตัวกับแนวปฏิบัติทางวิชาชีพ",
+          "17. ข้าพเจ้าต้องปล่อยครอบครัวไว้กับผู้เสียชีวิตโดยไม่มีการส่งต่อหรือการสนับสนุนที่เหมาะสม",
+          "18. ข้าพเจ้าเห็นเพื่อนร่วมงานปฏิบัติในลักษณะที่ไม่คำนึงถึงศักดิ์ศรีของผู้ป่วย",
+          "19. ข้าพเจ้ารู้สึกว่าระบบการแพทย์ฉุกเฉินไม่ได้นับการช่วยให้ผู้ป่วยเสียชีวิตอย่างสงบเป็นตัวชี้วัดความสำเร็จ",
+          "20. ข้าพเจ้าแบกภาระทางอารมณ์จากการตัดสินใจเรื่องการช่วยฟื้นคืนชีพเหล่านี้กลับบ้านไปด้วย"
+        ]
       }
     };
 
@@ -805,7 +1171,7 @@
         htmlDemo += `<div class="question-block"><label class="q-title">${item.q}</label>`;
         if (i === 0) {
           htmlDemo += `<select name="country" required><option value="">--</option>`;
-          item.opts.forEach(opt => htmlDemo += `<option value="${opt}">${opt}</option>`);
+          item.opts.forEach((opt, k) => htmlDemo += `<option value="${translations.en.demo[0].opts[k]}">${opt}</option>`);
           htmlDemo += `</select>`;
         } else {
           htmlDemo += `<div class="radio-group">`;
@@ -889,8 +1255,31 @@
     }
 
     // ─── LANGUAGE SELECTION (chosen once, up front) ────────────────────────
+    // Draft languages (de, hu, th) stay hidden until reviewed by national coordinators.
+    // Reviewers open peace.html?preview=1 to see them, or peace.html?lang=de to go straight in.
+    const DRAFT_LANGS = ['de', 'hu', 'th'];
+    (function initLanguageScreen() {
+      const params = new URLSearchParams(location.search);
+      if (params.get('preview') === '1') {
+        document.querySelectorAll('.draft-lang').forEach(b => { b.hidden = false; });
+        document.getElementById('draftNote').hidden = false;
+      }
+      const lang = params.get('lang');
+      if (lang && translations[lang]) {
+        document.addEventListener('DOMContentLoaded', () => selectLanguage(lang));
+        if (document.readyState !== 'loading') selectLanguage(lang);
+      }
+    })();
+
     function selectLanguage(lang) {
       currentLang = lang;
+      if (DRAFT_LANGS.includes(lang) && !document.getElementById('draftBanner')) {
+        const b = document.createElement('div');
+        b.id = 'draftBanner';
+        b.textContent = 'DRAFT TRANSLATION — for review by the national coordinator. Please do not distribute.';
+        b.style.cssText = 'background:#fbf0de;color:#8a5a10;font-weight:700;text-align:center;padding:10px;font-size:14px;';
+        document.body.insertBefore(b, document.body.firstChild);
+      }
       document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
       document.getElementById('langScreen').style.display = 'none';
       document.getElementById('mainContainer').style.display = 'block';
